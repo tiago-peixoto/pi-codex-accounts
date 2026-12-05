@@ -1,0 +1,12 @@
+commands:
+  prepare: "npm ci"
+  test: "npm test"
+
+test:
+  instructions: |
+    A live `pi` run reads and changes the pi config and sign-ins of whoever runs it, so keep every run off the host's own pi.
+    Run pi as `node_modules/.bin/pi` with `PI_CODING_AGENT_DIR` set to a fresh temporary directory, the way `scripts/smoke.sh` does.
+    Never read or write `~/.pi`.
+    Never sign in to a real ChatGPT or Codex account.
+    Never install this package into the host's own pi: run `pi install` only with that temporary `PI_CODING_AGENT_DIR` set.
+    Never start a request that needs a real sign-in. For a request, use the fake expired logins from `scripts/smoke.sh`, which fail before any network call.
